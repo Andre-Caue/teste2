@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convite Maneiro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url("fundo1.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .caixa-pergunta {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 20px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      margin-bottom: 30px;
+    }
+    .btn {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+    }
+    #sim {
+      background-color: #4CAF50;
+      color: white;
+    }
+    #nao {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <div class="caixa-pergunta">
+    <h1>Ola, Luiza Breck, gostaria de sair comigo neste fds?</h1>
+  </div>
+
+  <button id="sim" class="btn">Sim</button>
+  <button id="nao" class="btn">Não</button>
+
+  <script>
+    const simBtn = document.getElementById("sim");
+    const naoBtn = document.getElementById("nao");
+    let tentativas = 0;
+
+    simBtn.addEventListener("click", () => {
+      alert("Sabia que você ia dizer SIM 😍");
+    });
+
+    naoBtn.addEventListener("click", () => {
+      tentativas++;
+      if (tentativas <= 5) {
+        const largura = window.innerWidth - naoBtn.offsetWidth;
+        const altura = window.innerHeight - naoBtn.offsetHeight;
+        const novaX = Math.floor(Math.random() * largura);
+        const novaY = Math.floor(Math.random() * altura);
+        naoBtn.style.left = novaX + "px";
+        naoBtn.style.top = novaY + "px";
+      } else {
+        naoBtn.style.display = "none";
+        alert("Aceita logo! kkkkk 😁");
+      }
+    });
+  </script>
+</body>
+</html>
